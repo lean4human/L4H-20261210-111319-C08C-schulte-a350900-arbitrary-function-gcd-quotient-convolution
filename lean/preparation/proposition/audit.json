@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index range starts at one and includes n. For n equal to one the sole quotient is one, so the square is f(1).",
+      "clause": "ordered-square-and-domain",
+      "conclusion": "The Lean square applies the positive-domain weight to this exact natural quotient at each ordered pair.",
+      "definitions": "The two interval sums count all ordered pairs with the original quotient Nat.gcd i n divided by Nat.gcd (Nat.gcd i k) n.",
+      "dependencies": "Finset.Icc gives both closed intervals. Mathlib supplies natural gcd and division and complex finite sums.",
+      "hypotheses": "Positivity of n makes both gcds positive. The denominator divides both i and n and hence divides the numerator.",
+      "nonvacuity": "Every positive n has an admissible square and f may be any function, including the constant zero function.",
+      "quantifiers": "The weight is any function from positive integers to the complex numbers. The index n is positive and the two indices range independently through 1 to n.",
+      "scope_and_credit": "This is the square defined in Schulte’s COMMENTS. Its local zero extension in Lean has no effect on the positive quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor set of one is the singleton one and its contribution is one, so H(1) is one.",
+      "clause": "totient-divisor-kernel",
+      "conclusion": "The resulting function is the A057660 factor from the source, independent of the arbitrary weight f.",
+      "definitions": "H takes the sum of e times the Euler totient of e over positive divisors e of m, with both factors coerced to Complex.",
+      "dependencies": "Mathlib Nat.divisors and Nat.totient give the divisor set and Euler function, and the casts implement the complex-valued expression.",
+      "hypotheses": "The source defines H for positive arguments. Lean’s total natural-domain definition is only used at positive m in the convolution.",
+      "nonvacuity": "Every admissible m has divisor one, and the definition requires no property of f.",
+      "quantifiers": "The kernel is specified at every positive m. In the identity it is evaluated at the complementary positive divisor n/d.",
+      "scope_and_credit": "Schulte references A057660 in COMMENTS. The separate A057660 divisor formula is recorded in the fixed dossier at lines 34–46.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each d and n/d is positive for d dividing positive n. At n equal to one both sides reduce to f(1).",
+      "clause": "unrestricted-convolution",
+      "conclusion": "The first conjunct equates the original square and exactly the Dirichlet divisor convolution stated in COMMENTS.",
+      "definitions": "A_f is the independently defined ordered square. Each divisor term evaluates the pointwise product of f and totient at d, then multiplies by H(n/d).",
+      "dependencies": "The natural divisor index lets Lean apply the same positive lift as in the square. Nat.totient is cast into Complex.",
+      "hypotheses": "There is no multiplicativity, boundedness, positivity, or real-valuedness assumption on the complex weight.",
+      "nonvacuity": "The equality gives a value for any weight, including nonmultiplicative examples such as the constant zero function under the stated normalization.",
+      "quantifiers": "The equality holds for every positive-domain complex-valued f and every natural n with 0 < n.",
+      "scope_and_credit": "Schulte’s COMMENTS give this unrestricted convolution clause. The cited TrureTuring declaration proves it as its first conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is one there is a single pair and division is 1/1. For all positive divisors d the lift also uses its positive branch.",
+      "clause": "positive-domain-and-exact-quotient",
+      "conclusion": "The positive branch of lift returns f applied to the quotient. No mathematical term uses the fallback at zero.",
+      "definitions": "The denominator is gcd(gcd(i,k),n). It divides i and n and hence their gcd, so the quotient in Nat is exact and positive.",
+      "dependencies": "The nested Nat.gcd and natural quotient in the target preserve the source operations. The upstream quotient_fidelity records the supporting property.",
+      "hypotheses": "The intervals and positive n rule out zero indices. Positivity of n alone ensures the two gcds have positive values.",
+      "nonvacuity": "The interval is nonempty for every positive n and the arbitrary input requires no assigned value at zero.",
+      "quantifiers": "The assumption applies to every term for positive n, and the domain of the arbitrary input function consists of positive integers.",
+      "scope_and_credit": "The positive-domain convention implements Schulte’s stated n > 0 square without adding a new source claim at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion demands the value one at n=1. Products with a or b equal to one fit the stipulated coprime law.",
+      "clause": "normalized-coprime-multiplicativity",
+      "conclusion": "The direction is multiplicative f implies multiplicative square f, with the resulting normalization explicitly stated.",
+      "definitions": "Multiplicativity consists of normalization at one together with the product law for coprime pairs, as defined in README line 21.",
+      "dependencies": "Mathlib Nat.Coprime on the natural values of positive inputs expresses coprimality. Complex multiplication is used on function values.",
+      "hypotheses": "Both f(1)=1 and the coprime input law are hypotheses of this implication only. The product conclusion tests positive a and b.",
+      "nonvacuity": "The constant-one weight and the identity weight both satisfy the hypothesis, so this implication has admissible inputs.",
+      "quantifiers": "Every f is quantified. Its law is for all positive coprime a,b, and the square has the same law for all positive coprime natural indices.",
+      "scope_and_credit": "Schulte’s COMMENTS make the forward assertion. The cited proof uses the corresponding second conjunct for the normalized convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one consists of its sole entry one. The diagonal k=n is included for every positive row, and n=0 is outside this target.",
+      "clause": "identity-weight-row-sum",
+      "conclusion": "The third conjunct identifies the weighted square with the cast natural row sum. With the first conjunct it gives the FORMULA convolution.",
+      "definitions": "For fixed k, T(n,k) sums the natural gcd quotient over i. Summing over all k is the same finite double sum in the target, cast to Complex.",
+      "dependencies": "Both sides use the same finite interval and gcd quotient. The natural row sum is cast at the end while the square is Complex-valued.",
+      "hypotheses": "The only explicit premise is n > 0. The weight is fixed to the positive-integer identity and each term is a natural quotient.",
+      "nonvacuity": "The identity weight is defined at every positive argument, and the sums include all columns of every positive row.",
+      "quantifiers": "The specialization is for every positive row index n, with the chosen identity weight evaluating each positive argument at its own value.",
+      "scope_and_credit": "OEIS A350900 NAME defines T(n,k), COMMENTS identifies the identity weight, and FORMULA separately states the row-sum convolution. The existing row-sum topic has its own ID.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9314f1c095c53969efe53f07626cb35fbd1e2afdb2f568cd8f52dd6bae71ac75",
+  "repository": "lean4human/L4H-20261210-111319-C08C-schulte-a350900-arbitrary-function-gcd-quotient-convolution",
+  "reviewer_operation": "site-review-R3rJnLI8Zr8nfqhKHoE27RWxKZ6KvPGaJixah7HGGck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the unrestricted identity for the original positive-index ordered square, the normalized forward multiplicativity implication, and the row-sum interpretation at identity weight. The first and third target conjuncts together also give the FORMULA row-sum specialization. The exact positive quotient makes lift at zero irrelevant. The separately stated triangle symmetry and the archive’s proposed extensions have their own scope.",
+  "source_digest": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88",
+  "target_id": "proposition"
+}
