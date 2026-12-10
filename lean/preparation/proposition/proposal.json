@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any arithmetic function $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ and $n\\ge 1$, define\n$$\nA_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}f\\!\\left(\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\\right).\n$$",
+      "id": "ordered-square-and-domain",
+      "lean_fragment": "  let lift := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    if hn : 0 < n then f ⟨n, hn⟩ else 0\n  let square := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    ∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n      lift f (Nat.gcd i n / Nat.gcd (Nat.gcd i k) n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varphi$ be Euler’s totient function, and let $H(m)=\\sum_{e\\mid m}e\\varphi(e)$ for positive integers $m$ (OEIS A057660). Schulte conjectures that $A_f$ is the Dirichlet convolution of the pointwise product $f\\varphi$ with $H$. In other words, for every $f$ and every $n\\ge 1$,",
+      "id": "totient-divisor-kernel",
+      "lean_fragment": "  let H := fun (m : ℕ) =>\n    ∑ e ∈ m.divisors, (e : ℂ) * (Nat.totient e : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varphi$ be Euler’s totient function, and let $H(m)=\\sum_{e\\mid m}e\\varphi(e)$ for positive integers $m$ (OEIS A057660). Schulte conjectures that $A_f$ is the Dirichlet convolution of the pointwise product $f\\varphi$ with $H$. In other words, for every $f$ and every $n\\ge 1$,\n$$\nA_f(n)=\\sum_{d\\mid n} f(d)\\varphi(d)H(n/d).\n$$",
+      "id": "unrestricted-convolution",
+      "lean_fragment": "  (∀ (f : ℕ+ → ℂ) (n : ℕ), 0 < n →\n    square f n = ∑ d ∈ n.divisors, lift f d * (Nat.totient d : ℂ) * H (n / d)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb{N}_{>0}=\\{1,2,\\ldots\\}$. The function $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ is arbitrary. In the sum, $i$ and $k$ independently run through $1,\\ldots,n$, and the greatest common divisor in the denominator divides the one in the numerator, so the argument of $f$ is a positive integer. An arithmetic function $g$ is multiplicative if $g(1)=1$ and $g(ab)=g(a)g(b)$ for all coprime positive integers $a,b$.",
+      "id": "positive-domain-and-exact-quotient",
+      "lean_fragment": "  let lift := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    if hn : 0 < n then f ⟨n, hn⟩ else 0\n  let square := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    ∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n      lift f (Nat.gcd i n / Nat.gcd (Nat.gcd i k) n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "He also conjectures that if $f$ is multiplicative, then $A_f$ is multiplicative. For $f(d)=d$, $A_f(n)$ is the sum of row $n$ of the OEIS A350900 triangle, whose entry $T(n,k)$ is the sum over $i$ of the same gcd quotient.",
+      "id": "normalized-coprime-multiplicativity",
+      "lean_fragment": "  (∀ f : ℕ+ → ℂ,\n    (f 1 = 1 ∧ ∀ a b : ℕ+, Nat.Coprime a.val b.val → f (a * b) = f a * f b) →\n      square f 1 = 1 ∧ ∀ a b : ℕ, 0 < a → 0 < b → Nat.Coprime a b →\n        square f (a * b) = square f a * square f b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "He also conjectures that if $f$ is multiplicative, then $A_f$ is multiplicative. For $f(d)=d$, $A_f(n)$ is the sum of row $n$ of the OEIS A350900 triangle, whose entry $T(n,k)$ is the sum over $i$ of the same gcd quotient.",
+      "id": "identity-weight-row-sum",
+      "lean_fragment": "  (∀ n : ℕ, 0 < n →\n    square (fun d : ℕ+ => (d.val : ℂ)) n =\n      ((∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n        Nat.gcd i n / Nat.gcd (Nat.gcd i k) n : ℕ) : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the unrestricted convolution, the forward normalized coprime multiplicativity statement, and the connection to the natural triangle row sum at the identity weight.",
+      "credit": "Werner Schulte is credited on OEIS A350900. The arbitrary-function conjecture is documented in revision 13. The fixed TrureTuring result is a subsequent formal proof and the identity-weight row sum has a separate fixed result.",
+      "motivation": "The original sum over the full ordered square becomes a divisor convolution. For a multiplicative weight its values at prime powers determine the sequence.",
+      "statement": "For any arithmetic function $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ and $n\\ge 1$, define\n$$\nA_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}f\\!\\left(\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\\right).\n$$\nLet $\\varphi$ be Euler’s totient function, and let $H(m)=\\sum_{e\\mid m}e\\varphi(e)$ for positive integers $m$ (OEIS A057660). Schulte conjectures that $A_f$ is the Dirichlet convolution of the pointwise product $f\\varphi$ with $H$. In other words, for every $f$ and every $n\\ge 1$,\n$$\nA_f(n)=\\sum_{d\\mid n} f(d)\\varphi(d)H(n/d).\n$$\nHe also conjectures that if $f$ is multiplicative, then $A_f$ is multiplicative. For $f(d)=d$, $A_f(n)$ is the sum of row $n$ of the OEIS A350900 triangle, whose entry $T(n,k)$ is the sum over $i$ of the same gcd quotient.",
+      "title": "Schulte’s gcd-quotient convolution conjecture for arbitrary arithmetic functions (OEIS A350900)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化任意权重的卷积式、归一化互素乘法性的正向传递，以及恒等权重下与自然数三角阵行和的等式。",
+      "credit": "原题见 Werner Schulte 署名的 OEIS A350900 第 13 版。固定的 TrureTuring 声明给出后续形式化证明，恒等权重的行和另有固定声明。",
+      "motivation": "将完整有序方阵上的两重求和化为因数卷积。权重具有乘法性时，这个数列由它在素数幂处的值决定。",
+      "statement": "对任意算术函数 $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ 和 $n\\ge 1$，定义\n$$\nA_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}f\\!\\left(\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\\right).\n$$\n记 $\\varphi$ 为欧拉函数，并对正整数 $m$ 令 $H(m)=\\sum_{e\\mid m}e\\varphi(e)$（OEIS A057660）。Schulte 猜想，$A_f$ 等于逐点积 $f\\varphi$ 与 $H$ 的狄利克雷卷积，即对任意 $f$ 和 $n\\ge 1$ 都有\n$$\nA_f(n)=\\sum_{d\\mid n} f(d)\\varphi(d)H(n/d).\n$$\n他还猜想，若 $f$ 是乘法函数，则 $A_f$ 也是乘法函数。当 $f(d)=d$ 时，$A_f(n)$ 等于 OEIS A350900 三角阵第 $n$ 行的行和，其中 $T(n,k)$ 由同一最大公约数商对 $i$ 求和得到。",
+      "title": "Schulte 的任意算术函数最大公约数商卷积猜想（OEIS A350900）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111319-C08C-schulte-a350900-arbitrary-function-gcd-quotient-convolution",
+  "review_scope": {
+    "boundary_cases": "At n=1 the one ordered pair has quotient one and the sole divisor term equals f(1). The full square includes the diagonal and both endpoints. n=0 is outside the source claims.",
+    "correspondence": {
+      "conclusion": "The target asserts the unrestricted divisor formula, the forward normalized multiplicativity implication, and equality with the cast natural row sum at the identity weight.",
+      "correspondence": "The two Finset.Icc bounds, nested gcds, positive lift, divisor sets, totient casts, and each quantifier and equality in Target.lean match the frozen text and the qualified source reading.",
+      "definitions": "The double closed-interval sum evaluates f at the original exact gcd quotient. H is the A057660 divisor sum, and the factor f times Euler’s totient is pointwise before Dirichlet convolution.",
+      "hypotheses": "The arbitrary function has positive-integer domain and complex values, and all evaluated indices are positive. Normalization and the coprime product law on f apply only to the multiplicativity implication.",
+      "reviewer": "site-review-R3rJnLI8Zr8nfqhKHoE27RWxKZ6KvPGaJixah7HGGck",
+      "scope": "The two COMMENTS obligations and the row-sum bridge compose the frozen target. Triangle symmetry is a separate source formula. The archive’s coefficient, rectangle, inversion and converse investigations are separate proposed questions.",
+      "source_statement": "OEIS A350900 revision 13, COMMENTS, states the full positive-index ordered-square transform, its Dirichlet convolution, preservation of multiplicativity, and the identity-weight row-sum interpretation. NAME fixes T(n,k). FORMULA states the row-sum specialization."
+    },
+    "dependencies": "Target.lean uses Mathlib finite sums, PNat, natural gcd, divisors and totient, and Complex arithmetic. The separate proof citation uses the three corresponding projections of the fixed TrureTuring declaration.",
+    "domains": "The weight domain is positive naturals and the value domain is Complex. All i and k in the constants of the sum are natural numbers from one through n and all relevant divisors and complementary divisors are positive.",
+    "nonvacuity": "All complex-valued weights are allowed in the first conjunct. The constant-one and identity weights satisfy the normalized coprime hypothesis of the second conjunct.",
+    "preparer": "site-publication-82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
+    "reviewer": "site-review-R3rJnLI8Zr8nfqhKHoE27RWxKZ6KvPGaJixah7HGGck",
+    "source_sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88",
+    "target_digest": "1dbe4b4dae0d90f452aa9a0dab31cbc98cb14151aff5350af00739030a63e893"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "OEIS A350900, revision 13 (24 May 2024), COMMENTS, the paragraph beginning “Conjecture: Let f be an arbitrary arithmetic function.” The NAME gives the triangle and FORMULA states its row-sum specialization.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte is credited on OEIS A350900, whose revision 13 states the conjecture. The cited TrureTuring Lean declaration proves the full ordered-square identity and multiplicativity under the coprime law, and gives the identity-weight row-sum interpretation.",
+    "revision": "82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
+    "sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88"
+  },
+  "source_digest": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88",
+  "sources": {
+    "README.md": {
+      "sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let lift := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    if hn : 0 < n then f ⟨n, hn⟩ else 0\n  let square := fun (f : ℕ+ → ℂ) (n : ℕ) =>\n    ∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n      lift f (Nat.gcd i n / Nat.gcd (Nat.gcd i k) n)\n  let H := fun (m : ℕ) =>\n    ∑ e ∈ m.divisors, (e : ℂ) * (Nat.totient e : ℂ)\n  (∀ (f : ℕ+ → ℂ) (n : ℕ), 0 < n →\n    square f n = ∑ d ∈ n.divisors, lift f d * (Nat.totient d : ℂ) * H (n / d)) ∧\n  (∀ f : ℕ+ → ℂ,\n    (f 1 = 1 ∧ ∀ a b : ℕ+, Nat.Coprime a.val b.val → f (a * b) = f a * f b) →\n      square f 1 = 1 ∧ ∀ a b : ℕ, 0 < a → 0 < b → Nat.Coprime a b →\n        square f (a * b) = square f a * square f b) ∧\n  (∀ n : ℕ, 0 < n →\n    square (fun d : ℕ+ => (d.val : ℂ)) n =\n      ((∑ i ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Icc 1 n,\n        Nat.gcd i n / Nat.gcd (Nat.gcd i k) n : ℕ) : ℂ))\n",
+    "state": "preparing",
+    "target_digest": "1dbe4b4dae0d90f452aa9a0dab31cbc98cb14151aff5350af00739030a63e893"
+  },
+  "target_id": "proposition"
+}
