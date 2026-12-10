@@ -24,6 +24,30 @@
           "value": "该公式把正方形指标集上所有有序对的求和化为因数卷积。对于乘法权重，可以用素数幂处的值计算这个统计量。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 the one ordered pair has quotient one and the sole divisor term equals f(1). The full square includes the diagonal and both endpoints. n=0 is outside the source claims.",
+        "correspondence": {
+          "conclusion": "The target asserts the unrestricted divisor formula, the forward normalized multiplicativity implication, and equality with the cast natural row sum at the identity weight.",
+          "correspondence": "The two Finset.Icc bounds, nested gcds, positive lift, divisor sets, totient casts, and each quantifier and equality in Target.lean match the frozen text and the qualified source reading.",
+          "definitions": "The double closed-interval sum evaluates f at the original exact gcd quotient. H is the A057660 divisor sum, and the factor f times Euler’s totient is pointwise before Dirichlet convolution.",
+          "hypotheses": "The arbitrary function has positive-integer domain and complex values, and all evaluated indices are positive. Normalization and the coprime product law on f apply only to the multiplicativity implication.",
+          "reviewer": "site-review-R3rJnLI8Zr8nfqhKHoE27RWxKZ6KvPGaJixah7HGGck",
+          "scope": "The two COMMENTS obligations and the row-sum bridge compose the frozen target. Triangle symmetry is a separate source formula. The archive’s coefficient, rectangle, inversion and converse investigations are separate proposed questions.",
+          "source_statement": "OEIS A350900 revision 13, COMMENTS, states the full positive-index ordered-square transform, its Dirichlet convolution, preservation of multiplicativity, and the identity-weight row-sum interpretation. NAME fixes T(n,k). FORMULA states the row-sum specialization."
+        },
+        "dependencies": "Target.lean uses Mathlib finite sums, PNat, natural gcd, divisors and totient, and Complex arithmetic. The separate proof citation uses the three corresponding projections of the fixed TrureTuring declaration.",
+        "domains": "The weight domain is positive naturals and the value domain is Complex. All i and k in the constants of the sum are natural numbers from one through n and all relevant divisors and complementary divisors are positive.",
+        "evidence": {
+          "audit_sha256": "e69e62e9a39249c0ed9d8069fb1718e8066dde7a6c6bd83cf59923ecbe68776f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9314f1c095c53969efe53f07626cb35fbd1e2afdb2f568cd8f52dd6bae71ac75"
+        },
+        "nonvacuity": "All complex-valued weights are allowed in the first conjunct. The constant-one and identity weights satisfy the normalized coprime hypothesis of the second conjunct.",
+        "preparer": "site-publication-82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
+        "reviewer": "site-review-R3rJnLI8Zr8nfqhKHoE27RWxKZ6KvPGaJixah7HGGck",
+        "source_sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88",
+        "target_digest": "1dbe4b4dae0d90f452aa9a0dab31cbc98cb14151aff5350af00739030a63e893"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
         "sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1dbe4b4dae0d90f452aa9a0dab31cbc98cb14151aff5350af00739030a63e893"
     }
   }
