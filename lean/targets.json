@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111319-C08C-schulte-a350900-arbitrary-function-gcd-quotient-convolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any arithmetic function $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ and $n\\ge 1$, define\n$$\nA_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}f\\!\\left(\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\\right).\n$$\nLet $\\varphi$ be Euler’s totient function, and let $H(m)=\\sum_{e\\mid m}e\\varphi(e)$ for positive integers $m$ (OEIS A057660). Schulte conjectures that $A_f$ is the Dirichlet convolution of the pointwise product $f\\varphi$ with $H$. In other words, for every $f$ and every $n\\ge 1$,\n$$\nA_f(n)=\\sum_{d\\mid n} f(d)\\varphi(d)H(n/d).\n$$\nHe also conjectures that if $f$ is multiplicative, then $A_f$ is multiplicative. For $f(d)=d$, $A_f(n)$ is the sum of row $n$ of the OEIS A350900 triangle, whose entry $T(n,k)$ is the sum over $i$ of the same gcd quotient.",
+          "title": "Schulte’s gcd-quotient convolution conjecture for arbitrary arithmetic functions (OEIS A350900)",
+          "value": "The formula replaces a sum over all ordered pairs in a square by a divisor convolution. For multiplicative weights it makes the statistic computable from its values at prime powers."
+        },
+        "zh": {
+          "statement": "对任意算术函数 $f:\\mathbb{N}_{>0}\\to\\mathbb{C}$ 和 $n\\ge 1$，定义\n$$\nA_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}f\\!\\left(\\frac{\\gcd(i,n)}{\\gcd(\\gcd(i,k),n)}\\right).\n$$\n记 $\\varphi$ 为欧拉函数，并对正整数 $m$ 令 $H(m)=\\sum_{e\\mid m}e\\varphi(e)$（OEIS A057660）。Schulte 猜想，$A_f$ 等于逐点积 $f\\varphi$ 与 $H$ 的狄利克雷卷积，即对任意 $f$ 和 $n\\ge 1$ 都有\n$$\nA_f(n)=\\sum_{d\\mid n} f(d)\\varphi(d)H(n/d).\n$$\n他还猜想，若 $f$ 是乘法函数，则 $A_f$ 也是乘法函数。当 $f(d)=d$ 时，$A_f(n)$ 等于 OEIS A350900 三角阵第 $n$ 行的行和，其中 $T(n,k)$ 由同一最大公约数商对 $i$ 求和得到。",
+          "title": "Schulte 的任意算术函数最大公约数商卷积猜想（OEIS A350900）",
+          "value": "该公式把正方形指标集上所有有序对的求和化为因数卷积。对于乘法权重，可以用素数幂处的值计算这个统计量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "OEIS A350900, revision 13 (24 May 2024), COMMENTS, the paragraph beginning “Conjecture: Let f be an arbitrary arithmetic function.” The NAME gives the triangle and FORMULA states its row-sum specialization.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte is credited on OEIS A350900, whose revision 13 states the conjecture. The cited TrureTuring Lean declaration proves the full ordered-square identity and multiplicativity under the coprime law, and gives the identity-weight row-sum interpretation.",
+        "revision": "82b3a52f5beaa6bb50bcfe9f026a9077fcfa1ffb",
+        "sha256": "5ccd3364d4f6128ea1b2d9e630016c5df46e701803a71cc8dfd3335853a89b88"
+      },
+      "state": "preparing",
+      "target_digest": "1dbe4b4dae0d90f452aa9a0dab31cbc98cb14151aff5350af00739030a63e893"
+    }
+  }
 }
